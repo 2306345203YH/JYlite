@@ -1,0 +1,12 @@
+[package]
+name = "jyzip-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jyzip-cli"
+path = "src/main.rs"
+
+[dependencies]
+jyzip-core = { path = "../jyzip-core" }
+serde_json = "1"

@@ -1,0 +1,40 @@
+// JYZip self-extractor resource script.
+// NOTE: rc.exe is picky about string encoding; keep this file ASCII-safe and
+// put the manifest (which carries UTF-8 XML) in jyzip.manifest instead.
+//
+// The version block must use numeric resource id 1: that is where Explorer's
+// Properties dialog looks. Using the symbolic name VS_VERSION_INFO (a macro
+// from winver.h, not defined here) made rc store it under a string name and
+// the Properties tab stayed blank.
+
+1 24 "jyzip.manifest"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "JYZip"
+            VALUE "FileDescription",  "JYZip Split Self-Extractor"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "jyzip_sfx"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 JYZip"
+            VALUE "OriginalFilename", "jyzip_sfx.exe"
+            VALUE "ProductName",      "JYZip"
+            VALUE "ProductVersion",   "1.0.0.0"
+            VALUE "Comments",         "Split-volume self-extractor"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

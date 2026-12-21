@@ -1,0 +1,30 @@
+[package]
+name = "jyzip-sfx"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jyzip_sfx"
+path = "src/main.rs"
+
+# 注意：SFX 是发给「没装任何软件」的机器上的，所以：
+#  - 不用 eframe/egui（依赖 OpenGL 1.4+，远程桌面/虚拟机/无驱动环境会开不了窗）；
+#  - 只用 user32/gdi32/comctl32 这些每个 Windows 都自带的东西；
+#  - CRT 通过 .cargo/config.toml 静态链接，不依赖 VC++ 运行库。
+[dependencies]
+jyzip-core = { path = "../jyzip-core" }
+serde_json = "1"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Controls",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_LibraryLoader",
+] }
+
+[build-dependencies]
+embed-resource = "3"

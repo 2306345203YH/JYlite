@@ -1,0 +1,26 @@
+# Rust build output
+/target/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local temp files produced during compression
+*.jytmp
+*.old
+*:Zone.Identifier
+
+# Generated split volumes are usually transient, but the demo package/ is
+# shipped on purpose and must stay complete.
+*.part002
+*.part003
+*.part004
+*.part005
+*.part006
+!演示包/*.part002
+!演示包/*.part003
+!演示包/*.part004
+!演示包/*.part005
+!演示包/*.part006

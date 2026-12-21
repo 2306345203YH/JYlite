@@ -1,0 +1,11 @@
+# 静态链接 C 运行库（CRT）。
+#
+# 原因：JYZip 生成的第一个分卷是自解压 exe，会被分发给**没有安装任何开发环境**的机器。
+# 默认动态链接会让 exe 依赖 VCRUNTIME140.dll 和 UCRT 的 api-ms-win-crt-* API set：
+#   - 没有装过 VC++ 2015-2022 运行库的干净 Windows 上，双击后直接 STATUS_DLL_NOT_FOUND；
+#   - 因为程序是 windows_subsystem="windows"（无控制台），这个失败连提示都没有，表现为「闪退」。
+# 静态链接后，exe 只依赖系统自带的 kernel32/user32/gdi32 等，可在裸机上直接运行。
+#
+# 副作用：可执行文件会大几百 KB（CRT 被复制进每个 exe），对自解压场景完全值得。
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
