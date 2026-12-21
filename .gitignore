@@ -26,4 +26,4 @@ Thumbs.db
 !演示包/*.part006
 
 # Installer artifacts are published as GitHub Releases, not committed
-/JYZip-Setup-*.exe
+/dist/JYZip-Setup-*.exe
