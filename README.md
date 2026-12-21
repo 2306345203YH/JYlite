@@ -23,8 +23,9 @@ crates/
 
 ## 安装（三选一）
 
-1. **运行安装包 `dist/JYZip-Setup-1.0.0.exe`**（推荐）：图形化安装向导，中文界面，
-   自动完成文件复制与右键菜单注册，之后可在「设置 → 应用」里卸载。
+1. **下载并运行安装包**（推荐）：前往 [Releases](https://github.com/2306345203YH/JYlite/releases) 页面
+   下载最新的 `JYZip-Setup-<版本>.exe`，图形化安装向导、中文界面，自动完成文件复制与
+   右键菜单注册，之后可在「设置 → 应用」里卸载。
 2. 运行 `dist/安装.bat`（或 `dist/jyzip.exe --install`）
 3. 直接运行 `dist/jyzip.exe` 后点界面里的「安装到右键菜单」
 
@@ -37,7 +38,7 @@ crates/
 安装后：选中文件/文件夹（支持多选）→ 右键 → **JYZip 分卷压缩**。
 
 > 安装包本身用 [Inno Setup 6](https://jrsoftware.org/isinfo.php) 制作，脚本在 `installer/JYZip.iss`。
-> 重新打包：安装 Inno Setup 后执行 `ISCC installer\JYZip.iss`，产物输出到 `dist/`。
+> 重新打包：安装 Inno Setup 后执行 `ISCC installer\JYZip.iss`，产物输出到 `dist/`，再发到 Releases。
 > 安装包只依赖 Windows 自带的 kernel32/comctl32/user32/oleaut32/advapi32，不需要任何运行库。
 
 ## 卸载
@@ -149,4 +150,3 @@ jyzip.exe --test-menu <文件...>   # 不打开资源管理器，模拟 Explorer
 - 但要求：**Windows 7 SP1 及以上、64 位（x64）**。不支持 32 位系统（含 32 位 Win10），
   也不支持 ARM64 原生运行（Win11 ARM 可通过 x64 模拟层运行）
 - 所有分卷必须放在**同一个文件夹**、且**不能改名**（元数据里写死了分卷文件名和大小）
-
