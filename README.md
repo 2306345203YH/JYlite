@@ -21,15 +21,24 @@ crates/
   jyzip-cli/     命令行工具（调用同一核心引擎，便于脚本化测试）
 ```
 
-## 安装（二选一）
+## 安装（三选一）
 
-1. 运行 `dist/安装.bat`（或 `dist/jyzip.exe --install`）
-2. 程序会自动：
-   - 复制 `jyzip.exe`、`jyzip_sfx.exe`、`jyzip_menu.dll` 到 `%LOCALAPPDATA%\Programs\JYZip`
-   - 将右键菜单组件注册到 **HKCU**（**不需要管理员权限**）
-   - 询问是否重启资源管理器以激活菜单
+1. **运行安装包 `dist/JYZip-Setup-1.0.0.exe`**（推荐）：图形化安装向导，中文界面，
+   自动完成文件复制与右键菜单注册，之后可在「设置 → 应用」里卸载。
+2. 运行 `dist/安装.bat`（或 `dist/jyzip.exe --install`）
+3. 直接运行 `dist/jyzip.exe` 后点界面里的「安装到右键菜单」
+
+以上任何一种方式都会：
+
+- 复制 `jyzip.exe`、`jyzip_sfx.exe`、`jyzip_menu.dll`、`jyzip-cli.exe` 到 `%LOCALAPPDATA%\Programs\JYZip`
+- 将右键菜单组件注册到 **HKCU**（**不需要管理员权限**）
+- 询问是否重启资源管理器以激活菜单
 
 安装后：选中文件/文件夹（支持多选）→ 右键 → **JYZip 分卷压缩**。
+
+> 安装包本身用 [Inno Setup 6](https://jrsoftware.org/isinfo.php) 制作，脚本在 `installer/JYZip.iss`。
+> 重新打包：安装 Inno Setup 后执行 `ISCC installer\JYZip.iss`，产物输出到 `dist/`。
+> 安装包只依赖 Windows 自带的 kernel32/comctl32/user32/oleaut32/advapi32，不需要任何运行库。
 
 ## 卸载
 
